@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Fieldglass · AnomaPay</title>
@@ -23,7 +23,7 @@ dl{margin:12px 0;padding:12px 0;border-block:1px dashed #abc1af;display:grid;gri
 <footer><span id="credit"></span><div><a href="https://docs.anoma.net/anoma-pay-introduction" target="_blank" rel="noopener">AnomaPay ↗</a> &nbsp; <a href="https://docs.anoma.net/anoma-pay-privacy-guarantees" target="_blank" rel="noopener">Privacy Guarantees ↗</a></div></footer>
 </main><script>
 const $=id=>document.getElementById(id)
-let en=0, i=0, answers=[null,null,null,null]
+let en=1, i=0, answers=[null,null,null,null]
 const tr=(vi,eng)=>en?eng:vi
 const lessons=[
 {stage:0,ok:1,vi:['Nạp','Mai nhận tiền thiết kế vào ví công khai rồi nạp token vào AnomaPay trên BNB Smart Chain.','Người xem blockchain','Họ chỉ có dữ liệu công khai, không truy cập ứng dụng của Mai.','Dữ liệu nào vẫn hiển thị khi nạp?','Toàn bộ lịch sử chuyển nội bộ','Địa chỉ công khai dùng để nạp','Không có dữ liệu nào','Địa chỉ tương tác khi nạp vẫn hiện trên chuỗi. Giao dịch nội bộ về sau có phạm vi hiển thị khác.'],en:['Deposit','Mai gets paid for a design in her public wallet. She deposits tokens into AnomaPay on BNB Smart Chain.','Blockchain observer','They have public chain data, with no access to Mai’s app.','What remains visible at deposit?','All future internal transfers','The public deposit address','Nothing at all','The address interacting at deposit is visible onchain. Later internal transfers have different visibility.']},
