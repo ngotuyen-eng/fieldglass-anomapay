@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Fieldglass · AnomaPay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#14372e;font:17px/1.52 system-ui,sans-serif}main{max-width:1070px;margin:auto;padding:24px 5% 32px}header,footer,.rail,.ends{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding-bottom:16px;border-bottom:1px solid #c6cfc4}strong{font-size:22px;letter-spacing:-1px}strong:before{content:"◉";color:#17745a;margin-right:8px}button{font:inherit;cursor:pointer;padding:10px 16px;border:1px solid #b6c8be;color:inherit;background:transparent;border-radius:10px;font-weight:600}button:hover{background:#e9efdf}button:focus-visible,a:focus-visible{outline:3px solid #d47329;outline-offset:3px}button[aria-pressed=true],#next{background:#14372e;color:white}h1{font:500 clamp(37px,5.4vw,64px)/1.04 Georgia,serif;letter-spacing:-.04em;margin:16px 0}p{margin:8px 0 16px}.sub{max-width:730px;color:#425f53}.tag{font:600 12px/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;color:#376b56;margin-top:30px}.rail{gap:7px;margin:24px 0 12px}.rail button{flex:1;white-space:nowrap;font-size:15px}.board{display:grid;grid-template-columns:1.05fr 1fr;gap:15px}.panel{border-radius:20px;background:white;border:1px solid #dce1d8;padding:clamp(18px,3vw,30px)}.green{background:#103d34;color:#f9fff4;border:none}.green .tag{color:#cdf487;margin:0}.path{display:grid;grid-template-columns:1fr 1fr 1fr;margin:23px 0}.stop{position:relative;text-align:center;font-size:13px;color:#e0efea}.stop:before{content:"";display:block;margin:0 auto 8px;width:16px;height:16px;border-radius:50%;background:#649385;border:5px solid #103d34;position:relative;z-index:2}.stop:after{content:"";position:absolute;background:#649385;height:2px;width:100%;left:50%;top:12px}.stop:last-child:after{display:none}.on:before{background:#d2f893;box-shadow:0 0 0 1px #d2f893}.on{color:#d2f893;font-weight:700}.obs{background:#204f45;border-radius:12px;padding:14px;font-size:15px;min-height:118px}.obs b{color:#d2f893}.obs p{margin-bottom:0}.green small{display:block;margin-top:20px;color:#c7d9ce}h2{margin:0 0 9px;font-size:24px;line-height:1.26;letter-spacing:-.03em}#count{margin:0 0 14px}.answer{display:block;text-align:left;width:100%;font-size:15px;margin:9px 0}.answer:disabled{cursor:default;color:#486156;opacity:1}.answer.correct{background:#e4f5ce;border-color:#689343;color:#174134}.answer.wrong{background:#fcebe2;border-color:#d6814c;color:#7a3216}#reason{font-size:15px}#next{font-size:15px;margin-top:5px}footer{margin-top:20px;font-size:13px;color:#4d685d}a{color:inherit}#result{padding:16px;background:#e7f2d7;border-radius:12px;margin-top:16px}#story{min-height:80px}#lang{font-size:14px}#points{font-size:14px;color:#416d50}
+ .compare{margin-top:15px;grid-column:1/-1;background:#fff;border:1px solid #dce1d8;border-radius:20px;padding:clamp(18px,3vw,28px)}.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.compare-card{border-radius:13px;background:#f2f5ed;padding:15px}.compare-card h3{font-size:17px;margin:0 0 7px}.compare-card p{font-size:15px;margin:0}.boundary{margin-top:12px;padding:12px 14px;border-left:4px solid #7c9b3a;background:#f5f7e9;border-radius:4px 10px 10px 4px;font-size:15px}
+@media(max-width:760px){.board{grid-template-columns:1fr}.rail button{font-size:13px;padding:10px 6px}.panel,.compare{border-radius:15px}.compare{grid-column:auto}.compare-grid{grid-template-columns:1fr}main{padding-top:16px}#story,.obs{min-height:0}h2{font-size:21px}.tag{margin-top:22px}}
+dl{margin:12px 0;padding:12px 0;border-block:1px dashed #abc1af;display:grid;grid-template-columns:auto auto;gap:7px;font-size:15px}dd{margin:0;text-align:right;font-weight:650;font-family:monospace}.compare .tag{margin-top:0;margin-bottom:12px}.compare button{margin:6px 0}
+</style></head>
+<body><main>
+<header><strong>Fieldglass</strong><div class="ends"><span id="points"></span><button id="lang">English</button></div></header>
+<div class="tag" id="label"></div><h1 id="title"></h1><p class="sub" id="intro"></p>
+<nav class="rail" id="steps"></nav>
+<div class="board"><section class="panel green"><div class="tag" id="situation"></div>
+<div class="path" id="path"></div><p id="story"></p>
+<div class="obs"><b id="who"></b><p id="hint"></p></div><small id="note"></small></section>
+<section class="panel"><div class="tag" id="count"></div><h2 id="ask"></h2>
+<div id="choices"></div><div role="status" id="reason"></div><button hidden id="next"></button></section></div>
+<section class="compare" id="compare" hidden aria-live="polite"><div class="tag" id="compareTag"></div><h2 id="compareTitle"></h2><p id="compareIntro"></p><div class="compare-grid"><div class="compare-card"><h3 id="publicTitle"></h3><p id="publicData"></p></div><div class="compare-card"><h3 id="serviceTitle"></h3><p id="serviceData"></p></div></div><p class="boundary" id="authority"></p></section>
+<div id="result" role="status" hidden></div>
+<footer><span id="credit"></span><div><a href="https://docs.anoma.net/anoma-pay-introduction" target="_blank" rel="noopener">AnomaPay ↗</a> &nbsp; <a href="https://docs.anoma.net/anoma-pay-privacy-guarantees" target="_blank" rel="noopener">Privacy Guarantees ↗</a></div></footer>
+</main><script>
+const $=id=>document.getElementById(id)
+let en=0, i=0, answers=[null,null,null,null]
+const tr=(vi,eng)=>en?eng:vi
+const lessons=[
+{stage:0,ok:1,vi:['Nạp','Mai nhận tiền thiết kế vào ví công khai rồi nạp token vào AnomaPay trên BNB Smart Chain.','Người xem blockchain','Họ chỉ có dữ liệu công khai, không truy cập ứng dụng của Mai.','Dữ liệu nào vẫn hiển thị khi nạp?','Toàn bộ lịch sử chuyển nội bộ','Địa chỉ công khai dùng để nạp','Không có dữ liệu nào','Địa chỉ tương tác khi nạp vẫn hiện trên chuỗi. Giao dịch nội bộ về sau có phạm vi hiển thị khác.'],en:['Deposit','Mai gets paid for a design in her public wallet. She deposits tokens into AnomaPay on BNB Smart Chain.','Blockchain observer','They have public chain data, with no access to Mai’s app.','What remains visible at deposit?','All future internal transfers','The public deposit address','Nothing at all','The address interacting at deposit is visible onchain. Later internal transfers have different visibility.']},
+{stage:1,ok:2,vi:['Chuyển','Mai trả công cho An bằng một giao dịch được bảo vệ giữa hai người dùng AnomaPay.','Người xem blockchain','Thử phân biệt việc nhìn thấy hoạt động của giao thức với đọc được chi tiết thanh toán.','Họ đọc được gì từ giao dịch nội bộ này?','Tên An và địa chỉ ví của Mai','Số tiền Mai trả cho An','Hoạt động giao thức, không thấy số tiền hay địa chỉ hai bên trong giao dịch nội bộ','Giao thức vẫn có hoạt động trên chuỗi. Theo AnomaPay, giao dịch nội bộ được bảo vệ che thông tin hai bên và số tiền khỏi người xem công khai.'],en:['Transfer','Mai pays An for collaborating on the design. Both use a shielded transfer inside AnomaPay.','Blockchain observer','Seeing protocol activity is different from reading the payment details.','What can they read from this internal transfer?','An’s name and Mai’s wallet address','The amount Mai paid An','Protocol activity, without the payment amount or either party’s address','The protocol is active onchain. AnomaPay documents that shielded transfers hide the parties and amount from a public observer.']},
+{stage:1,ok:0,vi:['Xử lý','Vẫn là cùng khoản thanh toán. Giờ hãy đổi góc nhìn sang dịch vụ xử lý giao dịch.','Dịch vụ tạo bằng chứng','Dịch vụ này hỗ trợ ứng dụng xử lý giao dịch chứ không đơn thuần xem chuỗi công khai.','Dịch vụ có thể thấy gì?','Một phần dữ liệu cần cho việc xử lý','Khóa riêng của Mai là bắt buộc','Mọi giao dịch khác của Mai','Tài liệu mô tả dịch vụ nhận dữ liệu cần thiết cho lần xử lý này. Điều đó không đồng nghĩa có khóa riêng hay toàn bộ lịch sử.'],en:['Processing','It’s the same payment. Now change perspective from a public observer to a service that processes the transaction.','Proving service','This service helps the app process a payment. It has a different role from a public observer.','What could this service see?','Specific data needed for processing','Mai’s private key is required','Every other payment Mai has made','The service receives specific data for this operation. This does not imply access to a private key or the complete payment history.']},
+{stage:2,ok:1,vi:['Rút','An rút token về một ví công khai. Một đồng nghiệp cho rằng mọi bước đều được ẩn.','Người xem blockchain','Nhìn lại điểm chuyển từ số dư được bảo vệ về ví công khai.','Thông tin nào có thể thấy trên chuỗi?','Toàn bộ danh sách khách hàng của An','Địa chỉ công khai nhận tiền rút','Nội dung hợp đồng thiết kế','Địa chỉ nhận khi rút hiển thị công khai. Chỉ riêng thông tin này không cho biết toàn bộ lịch sử thanh toán nội bộ.'],en:['Withdraw','An withdraws tokens to a public wallet. A colleague assumes that every step is hidden.','Blockchain observer','Consider the boundary between the shielded balance and the public wallet.','What can be visible onchain?','An’s entire client list','The public withdrawal address','The design contract','The final withdrawal address is visible. That fact alone does not reveal the entire internal payment history.']}]
+function render(){
+ const d=lessons[i],k=en?'en':'vi',row=d[k],done=answers[i]!==null,total=answers.filter((a,j)=>a===lessons[j].ok).length,n=answers.filter(a=>a!==null).length
+ const put=(id,s)=>$(id).textContent=s
+ document.documentElement.lang=en?'en':'vi'
+ put('lang',tr('English','Tiếng Việt'));put('points',tr('Đúng ','Correct ')+total+' / 4')
+ put('label',tr('Bài học tương tác  /  AnomaPay','Interactive lesson  /  AnomaPay'))
+ put('title',tr('Ai thấy gì khi bạn thanh toán?','Who sees what when you pay?'))
+ put('intro',tr('Theo chân Mai qua bốn câu hỏi. Thay đổi góc nhìn để hiểu phần nào của một khoản thanh toán được giữ riêng tư.','Follow one freelance payment through four questions. Switch perspectives to see which parts stay private.'))
+ put('situation',tr('Tình huống minh họa','Illustrative scenario'))
+ $('steps').replaceChildren(...lessons.map((l,j)=>{let b=document.createElement('button');b.textContent=(j+1)+' · '+l[k][0];b.setAttribute('aria-pressed',String(i===j));b.onclick=()=>{i=j;render()};return b}))
+ $('path').replaceChildren(...[tr('Ví của Mai','Mai’s wallet'),'AnomaPay',tr('Ví của An','An’s wallet')].map((s,j)=>{let a=document.createElement('span');a.className='stop'+(j===d.stage?' on':'');a.textContent=s;return a}))
+ put('story',row[1]);put('who',row[2]);put('hint',row[3]);put('note',tr('Mô phỏng ngoại tuyến · Không cần ví hay tiền thật','Offline simulation · No wallet or real funds'))
+ put('count',tr('Câu ','Question ')+(i+1)+' / 4');put('ask',row[4])
+ $('choices').replaceChildren(...row.slice(5,8).map((s,j)=>{let b=document.createElement('button');b.textContent='ABC'[j]+'. '+s;b.className='answer';b.disabled=done;if(done&&j===d.ok){b.classList.add('correct');b.textContent='✓ '+b.textContent}else if(done&&answers[i]===j){b.classList.add('wrong');b.textContent='× '+b.textContent}b.onclick=()=>{answers[i]=j;render();$('next').focus()};return b}))
+ put('reason',done?((answers[i]===d.ok?tr('Đúng. ','Correct. '):tr('Xem lại. ','Take another look. '))+row[8]):'')
+ $('next').hidden=!done;put('next',n===4?tr('Làm lại','Try again'):tr('Câu chưa trả lời →','Next unanswered →'))
+ $('result').hidden=n!==4
+ if(n===4){$('result').replaceChildren();const summary=document.createElement('p');summary.textContent=tr('Bạn trả lời đúng '+total+'/4. Tóm tắt ba giai đoạn: 1) Nạp/rút: địa chỉ công khai ở ranh giới có thể hiện trên chuỗi. 2) Chuyển nội bộ được bảo vệ: người xem công khai không thấy người gửi, người nhận, token hay số tiền. 3) Tạo bằng chứng: dịch vụ tạm thấy dữ liệu của lần chuyển này nhưng không có quyền chi tiêu.','You got '+total+'/4. Three-stage recap: 1) Deposit/withdrawal: public boundary addresses can appear onchain. 2) Shielded internal transfer: public observers do not see sender, receiver, token, or amount. 3) Proof generation: the service temporarily sees specific witness data but cannot spend funds.');$('result').append(summary);const misses=answers.map((a,j)=>a===lessons[j].ok?null:j).filter(j=>j!==null);if(misses.length){const heading=document.createElement('p');heading.textContent=tr('Phản hồi cho câu sai:','Feedback on missed questions:');$('result').append(heading);const list=document.createElement('ul');for(const j of misses){const li=document.createElement('li');li.textContent=tr('Câu '+(j+1)+': ','Question '+(j+1)+': ')+lessons[j][en?'en':'vi'][8];list.append(li)}$('result').append(list)}else{const clean=document.createElement('p');clean.textContent=tr('Không có câu sai. Bạn đã phân biệt được dữ liệu công khai và dữ liệu dịch vụ tạm thấy.','No missed questions. Keep the distinction between public data and data temporarily visible to the service.');$('result').append(clean)}}
+ const showCompare=(i===1||i===2)&&done
+ $('compare').hidden=!showCompare
+ if(showCompare){
+   put('compareTag',tr('Cùng một biên nhận giả lập · Hai góc nhìn','Same simulated receipt · Two perspectives'))
+   put('compareTitle',tr('Mỗi bên thấy những gì?','What does each observer see?'))
+   put('publicTitle',tr('Người xem blockchain','Public blockchain observer'))
+   put('serviceTitle',tr('Dịch vụ tạo bằng chứng','Proving service'))
+   const fields=[tr('Bên gửi','Sender'),tr('Bên nhận','Receiver'),tr('Tài sản','Asset'),tr('Số tiền','Amount')]
+   for(const side of ['publicData','serviceData']){
+     const list=document.createElement('dl')
+     const data=side==='publicData'?Array(4).fill(tr('Đã ẩn','Hidden')):['Mai · 01','An · 02','USDC','25.00']
+     fields.forEach((field,j)=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=field;dd.textContent=data[j];list.append(dt,dd)})
+     $(side).parentElement.querySelector('dl')?.remove()
+     $(side).before(list)
+   }
+   put('compareIntro',tr('Ví dụ minh họa dùng tên giả cho hai địa chỉ. Cùng một khoản thanh toán, hai bên quan sát thấy những thông tin khác nhau.','Fictional labels stand in for addresses. Each observer sees different information about the same payment.'))
+   put('publicData',tr('Trên chuỗi vẫn thấy các hợp đồng của giao thức tương tác với nhau.','Protocol contract interactions remain visible onchain.'))
+   put('serviceData',tr('Dịch vụ tạm thấy các dữ liệu trên khi xử lý lần chuyển này. Dịch vụ không nhận toàn bộ lịch sử.','The service temporarily sees these inputs for this transfer. It does not receive the full history.'))
+   put('authority',tr('Thấy được dữ liệu không có nghĩa là được chi tiền. Dịch vụ tạo bằng chứng không có quyền chi thay bạn. ','Seeing the inputs does not grant the proving service authority to spend your funds. '))
+   const link=document.createElement('a');link.href='https://docs.anoma.net/anoma-pay-trust-model';link.target='_blank';link.rel='noopener';link.textContent=tr('Nguồn AnomaPay ↗','AnomaPay source ↗');$('authority').append(link)
+ }
+ put('credit',tr('Tài liệu độc lập · Không kết nối với giao thức','Independent learning tool · No live integration'))
+}
+$('lang').onclick=()=>{en=1-en;render()}
+$('next').onclick=()=>{if(!answers.includes(null)){answers.fill(null);i=0}else{do{i=(i+1)%4}while(answers[i]!==null)}render();$('choices').firstChild.focus()}
+render()
+</script></body></html>
